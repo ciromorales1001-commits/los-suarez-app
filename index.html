@@ -9,13 +9,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="LOS SUÁREZ">
 
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="manifest" href="./Manifest.webmanifest">
   <title>LOS SUÁREZ</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -33,9 +31,7 @@
     }
   </style>
 </head>
-
 <body>
-
   <iframe
     src="https://www.lossuarez.com.co/"
     title="LOS SUÁREZ">
@@ -44,13 +40,12 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
-        navigator.serviceWorker.register("./service-worker.js")
+        navigator.serviceWorker.register("./Service-worker.js")
           .catch(function(error) {
             console.error("Error PWA:", error);
           });
       });
     }
   </script>
-
 </body>
 </html>
