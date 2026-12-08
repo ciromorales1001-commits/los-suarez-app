@@ -1,9 +1,9 @@
 
-const CACHE_NAME = "los-suarez-pwa-v2";
+const CACHE_NAME = "los-suarez-pwa-v3";
 
 const APP_FILES = [
   "./",
-  "./index.html",
+  "./Index.html",
   "./Manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
