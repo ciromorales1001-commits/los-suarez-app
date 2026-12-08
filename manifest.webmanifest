@@ -3,10 +3,11 @@
   "id": "./",
   "name": "LOS SUÁREZ",
   "short_name": "LOS SUÁREZ",
-  "description": "Acceso directo al sitio web oficial de LOS SUÁREZ.",
+  "description": "Aplicación oficial de LOS SUÁREZ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
