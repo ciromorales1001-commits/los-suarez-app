@@ -1,8 +1,9 @@
+
 {
   "id": "./",
   "name": "LOS SUÁREZ",
   "short_name": "LOS SUÁREZ",
-  "description": "Acceso a la página web de LOS SUÁREZ.",
+  "description": "Acceso directo al sitio web oficial de LOS SUÁREZ.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
