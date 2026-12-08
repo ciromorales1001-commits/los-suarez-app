@@ -1,0 +1,21 @@
+# LOS SUÁREZ – acceso instalable (PWA)
+
+Este paquete crea una pequeña aplicación instalable alojada en GitHub Pages. Su pantalla inicial muestra el logo y un botón que abre https://www.lossuarez.com.co/.
+
+## Publicar en GitHub Pages
+1. Abre el repositorio `los-suarez-app`.
+2. Selecciona **Add file > Upload files**.
+3. Descomprime este ZIP en tu computador y arrastra el contenido de la carpeta (index.html, manifest.webmanifest, service-worker.js e icons/) a GitHub.
+4. Pulsa **Commit changes**.
+5. En el repositorio abre **Settings > Pages**.
+6. En **Build and deployment**, selecciona **Deploy from a branch**.
+7. Selecciona la rama **main** y la carpeta **/(root)**; pulsa **Save**.
+8. Espera a que GitHub Pages publique el sitio. La dirección será:
+   `https://ciromorales1001-commits.github.io/los-suarez-app/`
+
+## Instalar
+- Android: abre la dirección publicada en Chrome y usa el menú **Instalar aplicación** o **Añadir a pantalla principal**, si aparece.
+- iPhone: abre la dirección publicada en Safari > **Compartir** > **Añadir a pantalla de inicio**.
+
+## Importante
+Esta es una PWA lanzadora independiente. Por eso, al abrirla se muestra primero esta pantalla y el botón lleva al sitio oficial. Para que el propio dominio `lossuarez.com.co` se instale directamente como PWA y permanezca íntegramente dentro de la aplicación, el administrador del sitio debe publicar el manifest, los iconos y el service worker en ese dominio. GitHub Pages no puede modificar el sitio original.
