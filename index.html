@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12365A">
+  <meta name="description" content="Acceso a la página oficial de LOS SUÁREZ.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <title>LOS SUÁREZ</title>
+</head>
+<body>
+  <p>Abriendo LOS SUÁREZ…</p>
+  <p><a href="https://www.lossuarez.com.co/">Si no se abre automáticamente, toca aquí.</a></p>
+
+  <script>
+    // Registra primero el service worker y luego abre el sitio oficial,
+    // directamente y sin incrustarlo en un iframe.
+    const destino = "https://www.lossuarez.com.co/";
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js")
+        .catch(function (error) {
+          console.error("Error al registrar la aplicación:", error);
+        })
+        .finally(function () {
+          window.location.replace(destino);
+        });
+    } else {
+      window.location.replace(destino);
+    }
+  </script>
+</body>
+</html>
