@@ -1,45 +1,22 @@
-PAQUETE PWA LOS SUÁREZ — CORRECCIÓN SIN IFRAME
+LOS SUÁREZ — CONTENEDOR PWA CON LA MISMA ARQUITECTURA DEL PAQUETE CONFIGURADO DE BÚFALOS FC
 
-OBJETIVO
-La carcasa PWA ya no incrusta la página oficial dentro de un iframe.
-Al abrirse, redirige directamente a:
+ESTRUCTURA
+- index.html: contenedor de pantalla completa que carga la página oficial en un iframe.
+- config.js: dirección de la página oficial LOS SUÁREZ.
+- manifest.webmanifest: nombre, iconos y modo de instalación.
+- service-worker.js: caché de la carcasa PWA.
+- icons/: iconos de instalación.
+
+DIRECCIÓN CONFIGURADA
 https://www.lossuarez.com.co/
 
-ARCHIVOS INCLUIDOS
-- index.html (corregido: sin iframe)
-- manifest.webmanifest
-- service-worker.js (caché v2 para forzar actualización)
-- icons/icon-192.png
-- icons/icon-512.png
-
-CÓMO PUBLICAR
-1. Descarga y descomprime este ZIP.
-2. Entra al repositorio:
-   https://github.com/ciromorales1001-commits/los-suarez-app
-3. Reemplaza en la raíz los archivos index.html, manifest.webmanifest,
-   service-worker.js y la carpeta icons completa (con sus dos imágenes) por los de esta carpeta.
-4. Conserva los nombres exactos y confirma los cambios (Commit changes).
-5. Espera a que GitHub Pages publique los cambios.
-6. Abre primero la dirección de la PWA en Chrome:
-   https://ciromorales1001-commits.github.io/los-suarez-app/
-   Debe redirigirte a https://www.lossuarez.com.co/ sin mostrar la página dentro
-   de un marco.
+PUBLICACIÓN
+1. Publica ÚNICAMENTE el contenido de esta carpeta PWA en la raíz del repositorio/hosting HTTPS destinado a la PWA.
+2. No publiques Code.gs, Index.html de Apps Script, hojas de cálculo ni credenciales.
+3. Abre la dirección HTTPS publicada de la PWA en Chrome y verifica primero que cargue el sitio oficial dentro de la ventana.
+4. Después de comprobarlo, instala desde Chrome. En iPhone/iPad, abre la PWA en Safari y usa Compartir > Agregar a pantalla de inicio.
 
 IMPORTANTE
-- No modificar Apps Script.
-- No modificar la página oficial ni Wix.
-- No borrar ni cambiar la configuración del repositorio.
-- La carcasa PWA conserva el manifiesto y los iconos. El sitio oficial se abre
-  directamente en el navegador; el comportamiento de permanecer en modo
-  independiente puede variar según Android/Chrome y la configuración del sitio.
-- Si el teléfono conserva la versión anterior, cerrar Chrome y borrar los datos
-  del sitio de GitHub Pages antes de volver a probar. No desinstalar hasta probar
-  primero la nueva versión publicada.
+Esta réplica utiliza el mismo patrón técnico de BÚFALOS: start_url propio y sitio de destino cargado dentro de iframe. La carga dentro del iframe depende de que el proveedor del sitio oficial permita ser mostrado desde otro dominio. Si LOS SUÁREZ/Wix bloquea esa inserción mediante sus cabeceras de seguridad, no será posible completar esta arquitectura sin cambiar la política del sitio. No se debe publicar ni instalar hasta comprobar la carga en iframe.
 
-ESTRUCTURA CORRECTA
-- index.html
-- manifest.webmanifest
-- service-worker.js
-- icons/icon-192.png
-- icons/icon-512.png
-- LEEME.txt
+El service worker solo almacena los archivos públicos de la carcasa; no guarda datos personales ni contenido del sitio oficial.

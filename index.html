@@ -1,21 +1,102 @@
-<!DOCTYPE html>
-<html lang="es-CO">
+<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#12365A">
-  <meta name="description" content="Acceso oficial a LOS SUÁREZ.">
+  <meta name="description" content="Aplicación oficial de LOS SUÁREZ.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LOS SUÁREZ">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <title>LOS SUÁREZ</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; width:100%; height:100%; min-height:100%; background:#fff; overflow:hidden; }
+    #app { position:fixed; inset:0; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); background:#fff; }
+    #appFrame { display:none; width:100%; height:100%; border:0; background:#fff; }
+    #setup, #offline { min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; text-align:center; color:#18324b; }
+    .logo { width:92px; height:92px; object-fit:contain; margin-bottom:18px; }
+    h1 { margin:0 0 8px; font-size:25px; letter-spacing:1px; }
+    p { max-width:440px; color:#526477; line-height:1.5; }
+    button { border:0; border-radius:9px; padding:13px 20px; margin-top:12px; background:#12365A; color:#fff; font-weight:700; font-size:16px; }
+    #installBtn { display:none; }
+    #setup small { color:#718096; margin-top:16px; max-width:460px; line-height:1.4; }
+    #offline { display:none; position:fixed; inset:0; background:#fff; z-index:5; }
+  </style>
+  <script src="./config.js"></script>
 </head>
 <body>
-  <p>Abriendo LOS SUÁREZ…</p>
+  <main id="app">
+    <section id="setup">
+      <img class="logo" src="./icons/icon-192.png" alt="LOS SUÁREZ">
+      <h1>LOS SUÁREZ</h1>
+      <p id="setupMessage">Preparando la aplicación…</p>
+      <button id="installBtn" type="button">Instalar aplicación</button>
+      <button id="iosHelpBtn" type="button" hidden>Cómo instalar en iPhone</button>
+      <small>Necesitas conexión a internet para consultar la página oficial de LOS SUÁREZ.</small>
+    </section>
+    <iframe id="appFrame" title="Página oficial LOS SUÁREZ" allow="camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen; autoplay" allowfullscreen></iframe>
+  </main>
+  <section id="offline">
+    <img class="logo" src="./icons/icon-192.png" alt="">
+    <h1>Sin conexión</h1>
+    <p>La aplicación necesita internet para conectarse con la página oficial de LOS SUÁREZ.</p>
+    <button type="button" onclick="location.reload()">Reintentar</button>
+  </section>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-    }
-    window.location.replace('https://www.lossuarez.com.co/');
+    (function () {
+      const url = String(window.LS_SITE_URL || "").trim();
+      const setup = document.getElementById("setup");
+      const message = document.getElementById("setupMessage");
+      const frame = document.getElementById("appFrame");
+      const offline = document.getElementById("offline");
+      const installBtn = document.getElementById("installBtn");
+      const iosHelpBtn = document.getElementById("iosHelpBtn");
+
+      if (!/^https:\/\/www\.lossuarez\.com\.co\/?$/.test(url)) {
+        message.textContent = "La dirección de la página oficial no está configurada correctamente.";
+        return;
+      }
+
+      frame.src = url;
+      frame.style.display = "block";
+      setup.style.display = "none";
+
+      window.addEventListener("offline", function () { offline.style.display = "flex"; });
+      window.addEventListener("online", function () { offline.style.display = "none"; });
+
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        deferredPrompt = event;
+        installBtn.style.display = "inline-block";
+      });
+      installBtn.addEventListener("click", async function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = "none";
+      });
+
+      const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const estaEnModoApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      if (esIOS && !estaEnModoApp) iosHelpBtn.hidden = false;
+      iosHelpBtn.addEventListener("click", function () {
+        alert("En Safari: toca Compartir y luego 'Agregar a pantalla de inicio'. Después toca 'Agregar'.");
+      });
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./service-worker.js").catch(function () {});
+        });
+      }
+    })();
   </script>
 </body>
 </html>
