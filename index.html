@@ -7,18 +7,76 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>LOS SUÁREZ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #ffffff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: #222222;
+    }
+
+    main {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 32px;
+      border-radius: 8px;
+      background: #1f4e79;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
 </head>
+
 <body>
-  <p>Abriendo LOS SUÁREZ...</p>
+  <main>
+    <h1>LOS SUÁREZ</h1>
+    <p>Bienvenido a nuestra aplicación.</p>
+    <p>Ingresa para consultar la página oficial.</p>
+
+    <a href="https://www.lossuarez.com.co/"
+       target="_blank"
+       rel="noopener">
+      ENTRAR
+    </a>
+  </main>
+
   <script>
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./service-worker.js")
-        .catch(error => console.error(error))
-        .finally(() => {
-          window.location.replace("https://www.lossuarez.com.co/");
-        });
-    } else {
-      window.location.replace("https://www.lossuarez.com.co/");
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(function (error) {
+            console.error("Error al registrar la aplicación:", error);
+          });
+      });
     }
   </script>
 </body>
