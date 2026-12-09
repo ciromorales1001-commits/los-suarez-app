@@ -1,4 +1,4 @@
-const CACHE_NAME = "los-suarez-shell-v3";
+const CACHE_NAME = "los-suarez-shell-v4";
 const SHELL_FILES = [
   "./",
   "./index.html",
