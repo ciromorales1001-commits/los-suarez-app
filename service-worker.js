@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "los-suarez-pwa-v4";
+const CACHE_NAME = "los-suarez-pwa-v5";
 
 const APP_FILES = [
   "./",
