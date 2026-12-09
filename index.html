@@ -3,9 +3,14 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
   <title>LOS SUÁREZ</title>
 
   <style>
@@ -13,60 +18,46 @@
       box-sizing: border-box;
     }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: #ffffff;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      color: #222222;
-    }
-
-    main {
+    html, body {
       width: 100%;
-      max-width: 420px;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #ffffff;
     }
 
-    h1 {
-      font-size: 28px;
-      margin-bottom: 12px;
+    #app {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #ffffff;
     }
 
-    p {
-      font-size: 16px;
-      line-height: 1.5;
-    }
-
-    a {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 15px 32px;
-      border-radius: 8px;
-      background: #1f4e79;
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
-      text-decoration: none;
+    #appFrame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
     }
   </style>
 </head>
 
 <body>
-  <main>
-    <h1>LOS SUÁREZ</h1>
-    <p>Bienvenido a nuestra aplicación.</p>
-    <p>Ingresa para consultar la página oficial.</p>
-
-    <a href="https://www.lossuarez.com.co/"
-       target="_blank"
-       rel="noopener">
-      ENTRAR
-    </a>
+  <main id="app">
+    <iframe
+      id="appFrame"
+      src="https://www.lossuarez.com.co/"
+      title="Página oficial LOS SUÁREZ"
+      allow="fullscreen"
+      loading="eager">
+    </iframe>
   </main>
 
   <script>
@@ -74,7 +65,10 @@
       window.addEventListener("load", function () {
         navigator.serviceWorker.register("./service-worker.js")
           .catch(function (error) {
-            console.error("Error al registrar la aplicación:", error);
+            console.error(
+              "Error al registrar la aplicación:",
+              error
+            );
           });
       });
     }
